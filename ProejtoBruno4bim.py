@@ -5,27 +5,27 @@ from pymongo import MongoClient
 from cryptography.fernet import Fernet
 from datetime import datetime
 
-MONGO_URI = "mongodb+srv://juan:Juan897@projetocofre.v4khsqr.mongodb.net/?appName=ProjetoCofre"
-DB_NAME = "halloween"
-COLLECTION_NAME = "cofre_doces"
-KEY_FILE = "secret.key"
+urimongo = "mongodb+srv://juan:Juan897@projetocofre.v4khsqr.mongodb.net/?appName=ProjetoCofre"
+nomebanco = "halloween"
+nomecolecao = "cofre_doces"
+arquivochave = "secret.txt"
 
 def chave():
-    if os.path.exists(KEY_FILE):
-        with open(KEY_FILE, "rb") as f:
+    if os.path.exists(arquivochave):
+        with open(arquivochave, "rb") as f:
             return f.read()
     else:
         key = Fernet.generate_key()
-        with open(KEY_FILE, "wb") as f:
+        with open(arquivochave, "wb") as f:
             f.write(key)
         return key
 
 key = chave()
 fernet = Fernet(key)
 
-client = MongoClient(MONGO_URI)
-db = client[DB_NAME]
-cofre = db[COLLECTION_NAME]
+client = MongoClient(urimongo)
+db = client[nomebanco]
+cofre = db[nomecolecao]
 
 def adddoce():
     nome = crianca.get().strip()
